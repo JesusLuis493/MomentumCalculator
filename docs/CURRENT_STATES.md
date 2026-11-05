@@ -1,10 +1,10 @@
 # Estado actual - MomentumCalculator
 
 ## 1. Resumen general
-**Versión:** 1.1.0
-**Ultima actualizacion:** 2026-09-20
+**Versión:** 1.2.0
+**Ultima actualizacion:** 2026-11-04
 
-Este proyecto se encuentra en preparacion para dar el siguiente paso a produccion, anteriormente se establecio de manera solida el apartado de **Logica**, **Tests**, y **Documentacion** en la version `1.0.0`, desde entonses se agregaron mas apartados para subir a produccion, hasta el momento solo se tiene preparativos parciales de `Docker` y `Terraform`, Miestras se esta en proseso de actualizacion de documentacion para que coinsida con el estado actual del proyecto.
+Este proyecto se encuentra en preparacion para dar el siguiente paso a produccion, anteriormente se establecio de manera solida el apartado de **Logica**, **Tests**, y **Documentacion** en la version `1.0.0`, desde entonses se agregaron mas apartados para subir a produccion, hasta el momento ya tiene completo el apartado de `Docker` y  se esta trabajando en `Terraform` devdio a un cambio de planes con los proveedores de cloud, Miestras se esta en proseso de actualizacion de documentacion para que coinsida con el estado actual del proyecto.
 
 --- 
 ## 2. Estado por componente
@@ -14,8 +14,8 @@ Este proyecto se encuentra en preparacion para dar el siguiente paso a produccio
 | CLI               | ✅ Completo | Simple pero funcional                   |
 | API (ASP.NET Core)| ✅ Completo | Swagger configurado                     |
 | Tests             | ✅ Completo | Cobertura 100% (dentro de la logica)    |
-| Docker            | 🟡 Parcial  | Imagen construida, falta probar local   |
-| Terraform / IaC   | 🟡 Parcial  | main.tf sin terminar para [proveedor]   |
+| Docker            | ✅ Completo  | Imagen funcional y validada con Render   |
+| Terraform / IaC   | 🟡 Parcial  | main.tf creado para otro proveedor (GCP)  |
 | CI/CD (deploy)    | 🔴 Pendiente| Solo build+test automatizado            |
 | Documentación     | 🟡 En progreso | Este mismo archivo                   |
 
@@ -23,28 +23,30 @@ Este proyecto se encuentra en preparacion para dar el siguiente paso a produccio
 ## 3. Desiciones tomadas
 | Decisión                  | Fecha | Motivo |
 |----------------------------|-------|--------|
-| Proveedor de nube: [Google]|24-12-2025|Free Tier|
-| Auditoria y consultoria: [Mantenimiento]|20-09-2026|Abandono general |
-| Limpieza tecnica: [bin/ obj/]|20-09-2026|Conflictos en git push|
-| Remplazo completo [Dokerfile]|29-09-2026|GAto inmenso de recursos|
+| Cambio de proveedor de nube: [Google -> Microsoft]|27-10-2026|Free Tier (sin targeta)|
+| Validacion de imagen Docker: [Render]|27-10-2026|Validar portabilidad fuera del entorno local |
+| Correcion de Program.cs: [Mantenimiento]|28-10-2026|Conflictos con Swagger|
+| Presupuesto Azure aceptado | 28-10-2026 | ~13 USD/mes si queda encendido; crédito vence 27-01-2027 |
+| Preparacion para cambio de proveedro [Microsoft Azure]|03-11-2026|Plan de accion trazado para deploy en azure|
 
 --- 
 
 ## 4. Problemas conocidos / deuda técnica
-- [ ] Estructuracion defisiente del contenedor docker
-- [ ] Fallas de logica en `.dockerignore`
-- [ ] Estado dudoso del workflow
-- [ ] Abandono en `Main.tf`
+- [ ] Plan original desactualizado
+- [ ] `main.tf` creado para GCP
+- [ ] `README.md` desactualizado
+- [ ] Errores de sintaxys dentro la de documentacion (Nombres y faltas de ortografia)
 
 ---
 
 ## 5. Próximos pasos
-1. Retormar trabajos en la capa de infra
-2. Ajuste tecnico del `.dokerignore`
+1. Analizar nuevas implicasiones de azure
+2. Trazar nuevo plan de deploy
+3. Actualizar la documentacion referente al deploy
+4. Cambiar la infrastructura de GCP a Azure
 
 ## 6. Métricas rápidas
-- Commits: 85
+- Commits: 90
 - Cobertura de tests: 100%
 - Issues abiertos: 1
 - Última build en CI: ✅
-

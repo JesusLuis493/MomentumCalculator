@@ -218,9 +218,12 @@ Los tests unitarios se integraron al proyecto por medio de un workflow que ejecu
 - **Angulo_correctCalculo()** 
     - Utilizando valores predeterminados cargados dentro del test hace uso del método ``public double angulo`` para verificar su funcionamiento tomando como criterio un resultado pre-asignado.
 
-## **Infrastructura**
+## **Infrastructura** (Apartado obsoleto)
 
 ### Configuracion global
+
+> **⚠️ Pivot note (2026-11-04):** El plan original apuntaba a Google Cloud Run. GCP, Oracle Cloud y Fly.io requieren tarjeta de crédito/débito incluso para su free tier, algo que no estaba disponible. Se activó **Azure for Students** (sin tarjeta, 100 USD de crédito, expira 27/01/2027) y se migró el despliegue a Azure App Service for Containers. El `terraform/main.tf` original para GCP se conserva en el repo como evidencia del proceso de decisión, no se usa. Fases 4 y 5 quedan reescritas abajo; el resto del plan (Fases 0-3) no cambia y ya está completo.
+
 - Espesifica el  proovedor de cloud y la version a utilizar de dicho proovedor.
 ``` terraform
 required_providers {
