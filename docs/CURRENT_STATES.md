@@ -15,38 +15,38 @@ Este proyecto se encuentra en preparacion para dar el siguiente paso a produccio
 | API (ASP.NET Core)| ✅ Completo | Swagger configurado                     |
 | Tests             | ✅ Completo | Cobertura 100% (dentro de la logica)    |
 | Docker            | ✅ Completo  | Imagen funcional y validada con Render   |
-| Terraform / IaC   | 🟡 Parcial  | main.tf creado para otro proveedor (GCP)  |
-| CI/CD (deploy)    | 🔴 Pendiente| Solo build+test automatizado            |
-| Documentación     | 🟡 En progreso | Este mismo archivo                   |
+| Terraform / IaC | 🟡 En progreso | `terraform/main.tf` base creado para GCP; pendiente validar y aplicar |
+| CI/CD | 🟡 Parcial | Build + test automatizados en GitHub Actions; deploy manual deliberado (KISS) |
+| Documentación | 🟡 En progreso | Plan y estado actual alineados; pendiente `README.md` y `DEPLOYMENT.md` |
 
 --- 
 ## 3. Desiciones tomadas
 | Decisión                  | Fecha | Motivo |
 |----------------------------|-------|--------|
-| Cambio de proveedor de nube: [Google -> Microsoft]|27-10-2026|Free Tier (sin targeta)|
-| Validacion de imagen Docker: [Render]|27-10-2026|Validar portabilidad fuera del entorno local |
-| Correcion de Program.cs: [Mantenimiento]|28-10-2026|Conflictos con Swagger|
-| Presupuesto Azure aceptado | 28-10-2026 | ~13 USD/mes si queda encendido; crédito vence 27-01-2027 |
-| Preparacion para cambio de proveedro [Microsoft Azure]|03-11-2026|Plan de accion trazado para deploy en azure|
+| Validación de imagen Docker en Render | 2026-10-27 | Comprobar portabilidad del contenedor fuera del entorno local |
+| Mantenimiento en `Program.cs` | 2026-10-28 | Resolver conflictos de configuración con Swagger |
+| Evaluación temporal de Azure for Students | 2026-11-04 | Alternativa sin tarjeta mientras no se tenía método de pago |
+| Retorno definitivo a **GCP (Cloud Run)** | 2026-12-17 | Método de pago disponible para Free Tier; reutilizar `terraform/main.tf` y evitar más pivotes |
+| Deploy manual en GCP (decisión KISS) | 2026-12-17 | Mantener CI simple (build/test) y ejecutar `terraform apply` de forma controlada desde local |
 
 --- 
 
 ## 4. Problemas conocidos / deuda técnica
-- [ ] Plan original desactualizado
-- [ ] `main.tf` creado para GCP
-- [ ] `README.md` desactualizado
-- [ ] Errores de sintaxys dentro la de documentacion (Nombres y faltas de ortografia)
-
+- [ ] Alerta de presupuesto ($1 USD) y APIs de GCP aún pendientes de configurar.
+- [ ] Validar y aplicar `terraform/main.tf` contra Google Cloud Run + Artifact Registry.
+- [ ] Confirmar alcance final de endpoints (Fuerza, Momentum, Health vs. Triángulo) en `docs/API.md`.
+- [ ] Unificar nombres de archivo (`docs/API.md` vs `docs/API_DESSING.md`).
+- [ ] Actualizar `README.md` (badges reales, Cloud: GCP) y crear `docs/DEPLOYMENT.md`.
 ---
 
 ## 5. Próximos pasos
-1. Analizar nuevas implicasiones de azure
-2. Trazar nuevo plan de deploy
-3. Actualizar la documentacion referente al deploy
-4. Cambiar la infrastructura de GCP a Azure
+1. Configurar alerta de presupuesto ($1 USD), habilitar APIs (`run.googleapis.com`, `artifactregistry.googleapis.com`) y autenticar `gcloud CLI`.
+2. Subir la imagen Docker a Artifact Registry y ejecutar `terraform init`, `plan` y `apply`.
+3. Verificar `/api/physics/health` y Swagger UI en la URL de Cloud Run y guardar evidencia.
+4. Actualizar `README.md` y `docs/DEPLOYMENT.md`, y crear el tag `v2.0.0`.
 
 ## 6. Métricas rápidas
-- Commits: 90
-- Cobertura de tests: 100%
-- Issues abiertos: 1
-- Última build en CI: ✅
+- **Commits:** 90+
+- **Cobertura de tests:** >80% (lógica al 100%)
+- **Issues abiertos:** 1
+- **Última build en CI:** ✅
