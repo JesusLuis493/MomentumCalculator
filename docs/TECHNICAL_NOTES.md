@@ -218,47 +218,49 @@ Los tests unitarios se integraron al proyecto por medio de un workflow que ejecu
 - **Angulo_correctCalculo()** 
     - Utilizando valores predeterminados cargados dentro del test hace uso del método ``public double angulo`` para verificar su funcionamiento tomando como criterio un resultado pre-asignado.
 
-## **Infrastructura** (Apartado obsoleto)
+## **Infraestructura en GCP**
 
-### Configuracion global
+> **Decisión tomada (2026-12-17):** El proveedor definitivo será **Google Cloud Platform (GCP)** y el servicio de ejecución será **Cloud Run**. Se decidió dejar de cambiar de proveedor para evitar más retrasos. El despliegue se realizará manualmente desde un entorno local; el CI se mantiene enfocado en compilación y pruebas.
 
-> **⚠️ Pivot note (2026-11-04):** El plan original apuntaba a Google Cloud Run. GCP, Oracle Cloud y Fly.io requieren tarjeta de crédito/débito incluso para su free tier, algo que no estaba disponible. Se activó **Azure for Students** (sin tarjeta, 100 USD de crédito, expira 27/01/2027) y se migró el despliegue a Azure App Service for Containers. El `terraform/main.tf` original para GCP se conserva en el repo como evidencia del proceso de decisión, no se usa. Fases 4 y 5 quedan reescritas abajo; el resto del plan (Fases 0-3) no cambia y ya está completo.
+### Configuración global
 
-- Espesifica el  proovedor de cloud y la version a utilizar de dicho proovedor.
-``` terraform
+- Especifica el proveedor de nube y la versión del proveedor que utilizará Terraform.
+
+```terraform
 required_providers {
-    google = {
-      source = "hashicorp/google"
-      version = "7.17.0"
-    }
+  google = {
+    source  = "hashicorp/google"
+    version = "7.17.0"
   }
+}
 ```
-### Configuracion de proovedor (Google)
-- Espesifica datos como el proyecto, la zon ay la region del proovedor de cloud.
-- Dicha informacion se maneja en variables creadas en su area correspondiente.
+
+### Configuración del proveedor de Google
+- Define el proyecto, la región y la zona donde se administrarán los recursos.
+- Estos valores se configuran mediante variables en infrastructure/terraform/main.tf y deben confirmarse para el entorno de despliegue.
 
 ### Variables
-- Inicializa las variables de entrada requeridas para optimizar el codigo y facilitar el amtenimiento a futuro.
-- Las varibelas Inicialisadas son utilizadas dentro de los bloques de configuracion y recursos.
+- Declaran los parámetros que utilizan los recursos de Terraform, como el ID del proyecto, la región, el nombre del repositorio de imágenes y el puerto del contenedor.
+- Facilitan ajustar la configuración sin modificar directamente cada recurso.
 
-### Recurso API
-- **API :**
-Delimita unicamente caul sera el id del proyecto y el recurso a ulitizar devido al uso de API.
-``` terraform 
-resource "google_project_service" "artifact_registry_api" {
-  project = var.proyecto_id
-  service = "artifactregistry.googleapis.com"
-  disable_on_destroy = false
-}
-``` 
+### APIs de GCP
+- Terraform declara la habilitación de las APIs necesarias para Cloud Run y Artifact Registry.
+- La configuración declarativa no significa que las APIs ya estén habilitadas en el proyecto: esto debe verificarse al validar y aplicar Terraform.
 
-### Recursos de infra
-- **Artifacts :**
-Uso de artifact registry para mejorar y complementar el uso de contenedores docker, aprovicionando un entorno de almacenamiento reproducible para las imagenes docker.
+### Artifact Registry
+- Crea un repositorio de tipo Docker para almacenar la imagen de MomentumCalculator.
+- La imagen debe publicarse en Artifact Registry y la configuración de Cloud Run debe apuntar a su ruta completa.
 
-### Recurso para correr
-- **Cloud :**
-Hace uso de un servidor de google cloud, del tipo V2 mediante un contenedor de docker en el cual hace uso del API mediante el puerto establecido para accesar al codigo y llevar acabo las labores de CI/CD.
+### Cloud Run
+- Terraform define un servicio de Cloud Run de segunda generación (google_cloud_run_v2_service) para ejecutar la API dentro del contenedor.
+- El escalado está configurado actualmente con un mínimo de 0 y un máximo de 2 instancias.
+- El Dockerfile configura la API para escuchar en el puerto 8080. Antes de desplegar, se debe alinear este valor con el puerto configurado en Terraform, cuyo valor predeterminado actual es 5227.
+
+### Estado y pendientes
+- La configuración base de Terraform está creada, pero todavía debe validarse y aplicarse en GCP.
+- Antes del despliegue, se deben confirmar el proyecto, la región, las APIs requeridas, la ruta de la imagen y la configuración del puerto.
+- Después de aplicar Terraform, se debe comprobar el servicio en Cloud Run mediante el endpoint existente /api/health.
+
 
 ## Dockerfile
 **Explicación del nuevo Dockerfile propuesto**
